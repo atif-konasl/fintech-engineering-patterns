@@ -18,7 +18,7 @@ Decisions are recorded as lightweight **Architecture Decision Records (ADRs)**: 
 |---|---|---|---|
 | [ADR-004](ADR-004-concurrency-locking-strategy.md) | `01-concurrency-locking` | Postgres `SET LOCAL lock_timeout` vs Hibernate hints, deterministic lock ordering, fresh-transaction optimistic retries, ETag/If-Match, `FOR UPDATE SKIP LOCKED` | Accepted |
 | [ADR-005](ADR-005-idempotent-payments-strategy.md) | `02-idempotent-payments` | Atomic `ON CONFLICT DO NOTHING` claim, canonical SHA-256 request fingerprinting, single-tx payment+replay commit, `409 Retry-After` vs stale-lock reclaim | Accepted |
-| *ADR-006* | `03-double-entry-ledger` | *Upcoming* | Planned |
+| [ADR-006](ADR-006-double-entry-ledger-design.md) | `03-double-entry-ledger` | `@Immutable` entities, PostgreSQL `BEFORE UPDATE/DELETE` immutability triggers, `DEFERRABLE` balance constraint trigger, reversals, `asOf` balances | Accepted |
 | *ADR-007* | `04-transactional-outbox` | *Upcoming* | Planned |
 | *ADR-008* | `05-distributed-locks-fencing` | *Upcoming* | Planned |
 | *ADR-009* | `06-payment-saga-orchestration` | *Upcoming* | Planned |

@@ -4,4 +4,5 @@ include(
     "common",
     "01-concurrency-locking",
     "02-idempotent-payments",
+    "03-double-entry-ledger",
 )
