@@ -6,4 +6,5 @@ include(
     "02-idempotent-payments",
     "03-double-entry-ledger",
     "04-transactional-outbox",
+    "05-distributed-locks-fencing",
 )

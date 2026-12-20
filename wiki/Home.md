@@ -20,7 +20,7 @@ Decisions are recorded as lightweight **Architecture Decision Records (ADRs)**: 
 | [ADR-005](ADR-005-idempotent-payments-strategy.md) | `02-idempotent-payments` | Atomic `ON CONFLICT DO NOTHING` claim, canonical SHA-256 request fingerprinting, single-tx payment+replay commit, `409 Retry-After` vs stale-lock reclaim | Accepted |
 | [ADR-006](ADR-006-double-entry-ledger-design.md) | `03-double-entry-ledger` | `@Immutable` entities, PostgreSQL `BEFORE UPDATE/DELETE` immutability triggers, `DEFERRABLE` balance constraint trigger, reversals, `asOf` balances | Accepted |
 | [ADR-007](ADR-007-transactional-outbox-and-idempotent-consumer.md) | `04-transactional-outbox` | Atomic outbox write, `SKIP LOCKED` Kafka relay with backoff/DLQ, `processed_events` idempotent consumer, Polling vs. Debezium CDC trade-offs | Accepted |
-| *ADR-008* | `05-distributed-locks-fencing` | *Upcoming* | Planned |
+| [ADR-008](ADR-008-distributed-locks-and-fencing-tokens.md) | `05-distributed-locks-fencing` | Atomic owner-checked Redis Lua locks (`acquire`/`extend`/`release`), Postgres `last_fencing_token < :token` guard, Kleppmann GC-pause defense | Accepted |
 | *ADR-009* | `06-payment-saga-orchestration` | *Upcoming* | Planned |
 | *ADR-010* | `07-reconciliation-engine` | *Upcoming* | Planned |
 | *ADR-011* | `08-resilience-and-rate-limiting` | *Upcoming* | Planned |
