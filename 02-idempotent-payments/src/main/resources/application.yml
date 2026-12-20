@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: idempotent-payments
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fintech
+    username: fintech
+    password: fintech_dev_password
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+idempotency:
+  lock-ttl: 30s
+  key-ttl: 24h
