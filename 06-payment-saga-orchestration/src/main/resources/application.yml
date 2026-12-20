@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: payment-saga-orchestration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fintech
+    username: fintech
+    password: fintech_dev_password
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+saga:
+  recovery-enabled: true
+  recovery-poll-ms: 1000
+  recovery-lease: 30s
+  recovery-batch-size: 20

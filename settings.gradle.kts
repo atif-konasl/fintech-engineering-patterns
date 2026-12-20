@@ -7,4 +7,5 @@ include(
     "03-double-entry-ledger",
     "04-transactional-outbox",
     "05-distributed-locks-fencing",
+    "06-payment-saga-orchestration",
 )
