@@ -36,6 +36,8 @@ Every implementation decision and trade-off is documented as an Architecture Dec
 docker compose up -d
 ```
 
-## Architecture & Implementation Decisions
+## Architecture, Plan & Contributor Guide
 
-See the [Engineering Wiki](wiki/Home.md) for all ADRs covering toolchain choices, Kotlin/Hibernate/JPA rules, money modeling, and per-module design decisions.
+- **Engineering Wiki & ADRs:** See [`wiki/Home.md`](wiki/Home.md) for `ADR-001` through `ADR-011`.
+- **Implementation Plan:** See [`PLAN.md`](PLAN.md) for the phased architecture roadmap and verification matrix.
+- **Agent & Contributor Guidelines:** See [`AGENT.md`](AGENT.md) for build commands, Kotlin/JPA/Postgres rules, and git workflow.
