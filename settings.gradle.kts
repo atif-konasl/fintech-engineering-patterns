@@ -9,4 +9,5 @@ include(
     "05-distributed-locks-fencing",
     "06-payment-saga-orchestration",
     "07-reconciliation-engine",
+    "08-resilience-and-rate-limiting",
 )

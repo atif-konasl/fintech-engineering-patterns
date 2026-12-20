@@ -23,4 +23,4 @@ Decisions are recorded as lightweight **Architecture Decision Records (ADRs)**: 
 | [ADR-008](ADR-008-distributed-locks-and-fencing-tokens.md) | `05-distributed-locks-fencing` | Atomic owner-checked Redis Lua locks (`acquire`/`extend`/`release`), Postgres `last_fencing_token < :token` guard, Kleppmann GC-pause defense | Accepted |
 | [ADR-009](ADR-009-payment-saga-orchestration.md) | `06-payment-saga-orchestration` | Validated `SagaState` state machine, tx-isolated Fraud/PSP calls, idempotent `wallet_holds`, `REFUND_PSP -> RELEASE_HOLD` compensations, `SKIP LOCKED` recovery | Accepted |
 | [ADR-010](ADR-010-streaming-reconciliation-engine.md) | `07-reconciliation-engine` | O(1)-heap streaming CSV/JSONL parser, SHA-256 file idempotency, chunked JDBC staging + set-based SQL classification of 5 break types | Accepted |
-| *ADR-011* | `08-resilience-and-rate-limiting` | *Upcoming* | Planned |
+| [ADR-011](ADR-011-resilience-and-distributed-rate-limiting.md) | `08-resilience-and-rate-limiting` | Atomic Redis Lua Token Bucket & Sliding Window, `FAIL_OPEN`/`FAIL_CLOSED` degradation, Resilience4j CircuitBreaker/Retry/Bulkhead exception hygiene | Accepted |
