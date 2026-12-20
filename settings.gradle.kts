@@ -8,4 +8,5 @@ include(
     "04-transactional-outbox",
     "05-distributed-locks-fencing",
     "06-payment-saga-orchestration",
+    "07-reconciliation-engine",
 )

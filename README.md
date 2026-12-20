@@ -15,7 +15,7 @@ Every implementation decision and trade-off is documented as an Architecture Dec
 | 04 | [`04-transactional-outbox`](04-transactional-outbox) | Atomic payment + outbox write, `SKIP LOCKED` Kafka relay with backoff/DLQ, idempotent consumer | Implemented |
 | 05 | [`05-distributed-locks-fencing`](05-distributed-locks-fencing) | Owner-verified Redis Lua locks + monotonic Postgres fencing tokens (`last_fencing_token < :token`) | Implemented |
 | 06 | [`06-payment-saga-orchestration`](06-payment-saga-orchestration) | Durable Saga state machine, idempotent wallet holds, reverse compensations, `SKIP LOCKED` crash recovery | Implemented |
-| 07 | `07-reconciliation-engine` | Streaming O(1)-memory Ledger vs. PSP settlement matcher | Planned |
+| 07 | [`07-reconciliation-engine`](07-reconciliation-engine) | Streaming O(1)-memory CSV/JSONL parser, SHA-256 idempotency, chunked staging & 5-category SQL break classifier | Implemented |
 | 08 | `08-resilience-and-rate-limiting` | Redis Lua Token Bucket / Sliding Window + Resilience4j PSP client | Planned |
 
 ## Prerequisites
