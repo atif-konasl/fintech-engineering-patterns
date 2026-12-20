@@ -5,4 +5,5 @@ include(
     "01-concurrency-locking",
     "02-idempotent-payments",
     "03-double-entry-ledger",
+    "04-transactional-outbox",
 )

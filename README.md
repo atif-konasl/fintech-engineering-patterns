@@ -12,7 +12,7 @@ Every implementation decision and trade-off is documented as an Architecture Dec
 | 01 | [`01-concurrency-locking`](01-concurrency-locking) | Naive anti-pattern vs. Pessimistic (`FOR UPDATE` + `lock_timeout` + deadlock ordering), Optimistic (`@Version` + fresh-tx retry), HTTP `ETag`/`If-Match`, `FOR UPDATE SKIP LOCKED` job queue | Implemented |
 | 02 | [`02-idempotent-payments`](02-idempotent-payments) | `Idempotency-Key`, canonical SHA-256 fingerprinting, atomic `ON CONFLICT` claim, replay & `409`/`422` handling | Implemented |
 | 03 | [`03-double-entry-ledger`](03-double-entry-ledger) | Immutable `@Immutable` ledger, Postgres `DEFERRABLE` balance & immutability triggers, reversals, `asOf` balances | Implemented |
-| 04 | `04-transactional-outbox` | Atomic payment + outbox write, `SKIP LOCKED` Kafka relay, idempotent consumer | Planned |
+| 04 | [`04-transactional-outbox`](04-transactional-outbox) | Atomic payment + outbox write, `SKIP LOCKED` Kafka relay with backoff/DLQ, idempotent consumer | Implemented |
 | 05 | `05-distributed-locks-fencing` | Redis Lua locks + monotonic Postgres fencing tokens | Planned |
 | 06 | `06-payment-saga-orchestration` | Durable Saga state machine, compensations, crash recovery | Planned |
 | 07 | `07-reconciliation-engine` | Streaming O(1)-memory Ledger vs. PSP settlement matcher | Planned |
