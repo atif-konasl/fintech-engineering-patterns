@@ -1,0 +1,26 @@
+# FinTech Engineering Patterns — Architecture & Implementation Wiki
+
+This wiki captures the **why** behind every architectural, library, database, and Spring/Hibernate decision made across `fintech-engineering-patterns`.
+
+Decisions are recorded as lightweight **Architecture Decision Records (ADRs)**: each documents the context, chosen approach, rejected alternatives, and concrete gotchas verified in code.
+
+## Foundation ADRs
+
+| ADR | Title | Scope | Status |
+|---|---|---|---|
+| [ADR-001](ADR-001-gradle-multi-module-and-toolchain.md) | Gradle Multi-Module Monorepo, Convention Plugins & Toolchain | Repository-wide | Accepted |
+| [ADR-002](ADR-002-kotlin-jpa-hibernate-standards.md) | Kotlin + Hibernate/JPA & Flyway Production Standards | All JPA modules | Accepted |
+| [ADR-003](ADR-003-money-and-time-modeling.md) | Money Representation, Currency Safety & Time Modeling | `common` & Domain | Accepted |
+
+## Module Decision Logs
+
+| ADR | Module | Key Engineering Decisions | Status |
+|---|---|---|---|
+| [ADR-004](ADR-004-concurrency-locking-strategy.md) | `01-concurrency-locking` | Postgres `SET LOCAL lock_timeout` vs Hibernate hints, deterministic lock ordering, fresh-transaction optimistic retries, ETag/If-Match, `FOR UPDATE SKIP LOCKED` | Accepted |
+| [ADR-005](ADR-005-idempotent-payments-strategy.md) | `02-idempotent-payments` | Atomic `ON CONFLICT DO NOTHING` claim, canonical SHA-256 request fingerprinting, single-tx payment+replay commit, `409 Retry-After` vs stale-lock reclaim | Accepted |
+| *ADR-006* | `03-double-entry-ledger` | *Upcoming* | Planned |
+| *ADR-007* | `04-transactional-outbox` | *Upcoming* | Planned |
+| *ADR-008* | `05-distributed-locks-fencing` | *Upcoming* | Planned |
+| *ADR-009* | `06-payment-saga-orchestration` | *Upcoming* | Planned |
+| *ADR-010* | `07-reconciliation-engine` | *Upcoming* | Planned |
+| *ADR-011* | `08-resilience-and-rate-limiting` | *Upcoming* | Planned |
